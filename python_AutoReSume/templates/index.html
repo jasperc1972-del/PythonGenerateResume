@@ -9,7 +9,14 @@
       background: linear-gradient(to right, #e0f7fa, #e1bee7);
       margin: 0;
       padding: 40px;
+      animation: fadeInBody 1s ease-in;
     }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .container {
       background: white;
       padding: 30px;
@@ -17,17 +24,33 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       max-width: 700px;
       margin: auto;
+      animation: slideUp 0.8s ease-out;
     }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
     h2 {
       text-align: center;
       color: #6a1b9a;
+      margin-bottom: 20px;
+      animation: fadeInTitle 1.2s ease-in;
     }
+
+    @keyframes fadeInTitle {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     label {
       display: block;
       margin-top: 15px;
       font-weight: bold;
       color: #333;
     }
+
     input, textarea, select {
       width: 100%;
       padding: 10px;
@@ -35,7 +58,15 @@
       border: 1px solid #ccc;
       border-radius: 6px;
       font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #6a1b9a;
+      box-shadow: 0 0 5px rgba(106,27,154,0.3);
+      outline: none;
+    }
+
     button {
       margin-top: 20px;
       padding: 12px 24px;
@@ -45,14 +76,26 @@
       border-radius: 6px;
       font-size: 16px;
       cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.3s;
     }
+
     button:hover {
       background-color: #4a148c;
+      transform: scale(1.05);
     }
+
     #photoPreview {
       margin-top: 10px;
       max-width: 150px;
       border-radius: 8px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #photoPreview.show {
+      display: block;
+      opacity: 1;
     }
   </style>
 </head>
@@ -75,7 +118,7 @@
 
       <label>個人照片：
         <input type="file" name="photo" accept="image/*" onchange="previewPhoto(event)">
-        <img id="photoPreview" src="" alt="預覽照片" style="display:none;">
+        <img id="photoPreview" src="" alt="預覽照片">
       </label>
 
       <label>選擇風格：
@@ -95,10 +138,10 @@
       const preview = document.getElementById('photoPreview');
       if (file) {
         preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
+        preview.classList.add('show');
       } else {
         preview.src = '';
-        preview.style.display = 'none';
+        preview.classList.remove('show');
       }
     }
 

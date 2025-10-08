@@ -2,90 +2,123 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <title>Resume & Cover Letter Generator</title>
+  <title>Resume & Cover Letter generator</title>
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #d1c4e9, #b2ebf2);
+      background: linear-gradient(to right, #e0f7fa, #e1bee7);
       margin: 0;
-      padding: 60px 20px;
-    }
-    .container {
-      background: #fff;
       padding: 40px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-      max-width: 800px;
-      margin: auto;
+      animation: fadeInBody 1s ease-in;
     }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: auto;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
     h2 {
       text-align: center;
       color: #6a1b9a;
-      margin-bottom: 30px;
-      font-size: 28px;
+      margin-bottom: 20px;
+      animation: fadeInTitle 1.2s ease-in;
     }
+
+    @keyframes fadeInTitle {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     label {
       display: block;
-      margin-top: 20px;
-      font-weight: 600;
-      color: #444;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
     }
+
     input, textarea, select {
       width: 100%;
-      padding: 12px;
-      margin-top: 8px;
+      padding: 10px;
+      margin-top: 5px;
       border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 15px;
-      transition: border-color 0.3s;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
+
     input:focus, textarea:focus, select:focus {
       border-color: #6a1b9a;
+      box-shadow: 0 0 5px rgba(106,27,154,0.3);
       outline: none;
     }
+
     button {
-      margin-top: 30px;
-      padding: 14px 28px;
+      margin-top: 20px;
+      padding: 12px 24px;
       background-color: #6a1b9a;
       color: white;
       border: none;
-      border-radius: 8px;
-      font-size: 17px;
+      border-radius: 6px;
+      font-size: 16px;
       cursor: pointer;
-      width: 100%;
-      transition: background-color 0.3s;
+      transition: transform 0.2s ease, background-color 0.3s;
     }
+
     button:hover {
       background-color: #4a148c;
+      transform: scale(1.05);
     }
+
     #photoPreview {
       margin-top: 10px;
-      max-width: 180px;
-      border-radius: 10px;
+      max-width: 150px;
+      border-radius: 8px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #photoPreview.show {
       display: block;
+      opacity: 1;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>Resume & Cover Letter Generator</h2>
+    <h2>Resume & Cover Letter generator</h2>
     <form id="resumeForm" enctype="multipart/form-data">
       <label>姓名：<input type="text" name="name" required></label>
       <label>Email：<input type="email" name="email" required></label>
       <label>電話：<input type="text" name="phone"></label>
       <label>地址：<input type="text" name="address"></label>
-      <label>教育背景：<textarea name="education" rows="4"></textarea></label>
-      <label>工作經驗：<textarea name="experience" rows="4"></textarea></label>
-      <label>技能與證照：<textarea name="skills" rows="4"></textarea></label>
+      <label>教育背景：<textarea name="education"></textarea></label>
+      <label>工作經驗：<textarea name="experience"></textarea></label>
+      <label>技能與證照：<textarea name="skills"></textarea></label>
       <label>應徵公司：<input type="text" name="company"></label>
       <label>應徵職位：<input type="text" name="position"></label>
-      <label>動機與補充說明：<textarea name="motivation" rows="4"></textarea></label>
+      <label>動機與補充說明：<textarea name="motivation"></textarea></label>
       <label>GitHub 作品連結：<input type="url" name="github" placeholder="https://github.com/yourname"></label>
       <label>YouTube 頻道連結：<input type="url" name="youtube" placeholder="https://www.youtube.com/@yourchannel"></label>
 
       <label>個人照片：
         <input type="file" name="photo" accept="image/*" onchange="previewPhoto(event)">
-        <img id="photoPreview" src="" alt="預覽照片" style="display:none;">
+        <img id="photoPreview" src="" alt="預覽照片">
       </label>
 
       <label>選擇風格：
@@ -95,7 +128,6 @@
           <option value="pastel">粉紫風</option>
         </select>
       </label>
-
       <button type="submit">送出並產生 Word</button>
     </form>
   </div>
@@ -106,10 +138,10 @@
       const preview = document.getElementById('photoPreview');
       if (file) {
         preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
+        preview.classList.add('show');
       } else {
         preview.src = '';
-        preview.style.display = 'none';
+        preview.classList.remove('show');
       }
     }
 
