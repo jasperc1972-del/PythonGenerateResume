@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume & Cover Letter generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #e1bee7);
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #6a1b9a;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background-color: #6a1b9a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #4a148c;
+    }
+    #photoPreview {
+      margin-top: 10px;
+      max-width: 150px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Resume & Cover Letter generator</h2>
+    <form id="resumeForm" enctype="multipart/form-data">
+      <label>姓名：<input type="text" name="name" required></label>
+      <label>Email：<input type="email" name="email" required></label>
+      <label>電話：<input type="text" name="phone"></label>
+      <label>地址：<input type="text" name="address"></label>
+      <label>教育背景：<textarea name="education"></textarea></label>
+      <label>工作經驗：<textarea name="experience"></textarea></label>
+      <label>技能與證照：<textarea name="skills"></textarea></label>
+      <label>應徵公司：<input type="text" name="company"></label>
+      <label>應徵職位：<input type="text" name="position"></label>
+      <label>動機與補充說明：<textarea name="motivation"></textarea></label>
+      <label>GitHub 作品連結：<input type="url" name="github" placeholder="https://github.com/yourname"></label>
+      <label>YouTube 頻道連結：<input type="url" name="youtube" placeholder="https://www.youtube.com/@yourchannel"></label>
+
+      <label>個人照片：
+        <input type="file" name="photo" accept="image/*" onchange="previewPhoto(event)">
+        <img id="photoPreview" src="" alt="預覽照片" style="display:none;">
+      </label>
+
+      <label>選擇風格：
+        <select name="style">
+          <option value="minimal">極簡風</option>
+          <option value="tech">科技感</option>
+          <option value="pastel">粉紫風</option>
+        </select>
+      </label>
+      <button type="submit">送出並產生 Word</button>
+    </form>
+  </div>
+
+  <script>
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('photoPreview');
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+      } else {
+        preview.src = '';
+        preview.style.display = 'none';
+      }
+    }
+
+    document.getElementById('resumeForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      const response = await fetch('/generate', {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await response.json();
+      alert(result.message);
+    });
+  </script>
+</body>
+</html>
